@@ -1,0 +1,5 @@
+# NESO HQ LLC · proforma.nesohq.com · search engines and AI answer engines are welcome (3 Dec 2026)
+User-agent: *
+Allow: /
+
+Sitemap: https://proforma.nesohq.com/sitemap.xml
