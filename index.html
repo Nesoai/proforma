@@ -286,7 +286,7 @@ var ASK_URL = "https://calendar.app.google/k46Yrcp2qFVCxojA9";
    public, anyone can take a slot without paying, and collecting afterwards
    means chasing people who have already had the value. Paste the Gumroad
    product URL below and the button switches automatically. */
-var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc";
+var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc?wanted=true";
 (function(){
   var el=document.getElementById('askc'), b=document.getElementById('askcBtn');
   if(!el) return;
@@ -368,8 +368,8 @@ var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc";
 
 <script>
 /* ============ PROFORMA v1.0 ============ */
-const BUY_URL="https://nesohq.gumroad.com/l/niyhs"; // the Tools Pro pass: Pro in all eight NESO tools
-const TOOL_BUY="https://nesohq.gumroad.com/l/ukxozd", TOOL_LIVE=true; // ProForma Pro on its own, $19 a month (a principal, 4 Dec 2026); published 4 Dec 2026 after a principal's yes
+const BUY_URL="https://nesohq.gumroad.com/l/niyhs?wanted=true"; // the Tools Pro pass: Pro in all eight NESO tools
+const TOOL_BUY="https://nesohq.gumroad.com/l/ukxozd?wanted=true", TOOL_LIVE=true; // ProForma Pro on its own, $19 a month (a principal, 4 Dec 2026); published 4 Dec 2026 after a principal's yes
 const PASS_PRICE=Date.now()<Date.parse("2027-01-01T00:00:00-06:00")?"$29 a month":"$59 a month"; // the pass is $59 a month from 1 Jan 2027; December members keep their price
 const PRICE_TXT=TOOL_LIVE?"from $19 a month":PASS_PRICE;
 try{const pv=document.querySelector('#probar .pv');if(pv)pv.innerHTML='&#11088; Pro &mdash; '+(TOOL_LIVE?'$19 a month, or all eight tools in the pass':PASS_PRICE+', all eight tools');}catch(e){}
