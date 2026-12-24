@@ -177,21 +177,93 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ProForma", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://proforma.nesohq.com/", "description": "NOI, DSCR, yield on cost, cash-on-cash and a 20-year cash flow — the lender's first question, answered before you ask them. Free in your browser; the Tools Pro pass (all eight NESO tools) adds depth and print.", "browserRequirements": "Runs in any modern browser. No account required.", "publisher": {"@type": "Organization", "name": "NESO", "url": "https://nesohq.com/", "telephone": "+1-901-295-0322"}, "offers": [{"@type": "Offer", "name": "ProForma (free)", "price": "0", "priceCurrency": "USD", "description": "The complete analysis with your own numbers, in the browser, with no account."}, {"@type": "Offer", "name": "NESO Tools Pro pass", "price": "29", "priceCurrency": "USD", "url": "https://nesohq.gumroad.com/l/niyhs", "description": "Pro in all eight NESO tools, $29 a month; cancel any month."}], "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What debt service coverage ratio do lenders require?", "acceptedAnswer": {"@type": "Answer", "text": "Most banks underwrite stabilized multifamily and commercial loans to roughly 1.20–1.25x, and Fannie Mae's conventional multifamily loans start at 1.25x. HUD's 223(f) program accepts 1.15x for market-rate properties (1.11x for affordable), and low-leverage programs sometimes accept less and construction or bridge lenders asking for more. The number is a floor, not a target — a deal that pencils at exactly the minimum has no room for a vacancy quarter."}}, {"@type": "Question", "name": "How is net operating income calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Gross potential income, less vacancy and credit loss, plus other income, less operating expenses — and specifically before debt service, capital expenditure, depreciation and income tax. The most common error in a first pro forma is subtracting the mortgage payment, which produces a number no lender recognizes."}}, {"@type": "Question", "name": "What is the difference between yield on cost and cash-on-cash return?", "acceptedAnswer": {"@type": "Answer", "text": "Yield on cost is stabilized NOI divided by total project cost, and it ignores financing — it tells you whether the asset itself is worth building. Cash-on-cash is annual cash after debt service divided by the equity you put in. The first tests the project; the second tests your position in it."}}, {"@type": "Question", "name": "How do I know whether the building pays back the loan?", "acceptedAnswer": {"@type": "Answer", "text": "Compare stabilized NOI against annual debt service at a realistic interest rate and amortization, then stress it: lower rents by five percent, raise vacancy, add a rate point. A deal that survives all three is financeable. ProForma runs the base case and the ten-year cash flow free, with the exhibits behind Pro."}}]}</script>
 <script type="application/ld+json" id="neso-family-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nesohq.com/#org", "name": "NESO", "legalName": "NESO HQ LLC", "url": "https://nesohq.com/", "sameAs": ["https://now.nesohq.com/", "https://brief.nesohq.com/", "https://contractors.nesohq.com/", "https://agents.nesohq.com/", "https://nonprofits.nesohq.com/", "https://communities.nesohq.com/", "https://deltacircle.nesohq.com/", "https://partners.nesohq.com/", "https://birdseye.nesohq.com/", "https://grantfit.nesohq.com/", "https://planforge.nesohq.com/", "https://marketfit.nesohq.com/", "https://marketscope.nesohq.com/", "https://buildbrief.nesohq.com/", "https://siteshaper.nesohq.com/", "https://capstack.nesohq.com/", "https://proforma.nesohq.com/", "https://nuggie.nesohq.com/", "https://www.youtube.com/@nesonow", "https://nesohq.gumroad.com/"]}, {"@type": "WebSite", "@id": "https://proforma.nesohq.com/#website", "url": "https://proforma.nesohq.com/", "name": "ProForma", "publisher": {"@id": "https://nesohq.com/#org"}, "isPartOf": {"@type": "WebSite", "@id": "https://nesohq.com/#website", "url": "https://nesohq.com/", "name": "NESO"}}]}</script>
+<style id="v2">
+/* ProForma v2.0 (Mallory, 24 Dec 2026: "update proforma", the same update as CapStack, GrantFit, PlanForge, MarketFit and
+   BuildBrief): the light theme, the lender's read first, your numbers beside it, three next steps with free help, the cash
+   flow table, the sale and the reality checks one tap away, Share, and the dark Pro box. */
+:root{--bg:#f7f5f0;--panel:#ffffff;--card:#ffffff;--line:#e4ded3;--ink:#20242b;--dim:#5c6672;--faint:#8a94a0;--purp:#6d28d9;--gold:#eab308;--green:#15803d;--bad:#b91c1c;--sky:#1d4ed8;--amber:#b45309}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.probar{display:none!important}
+header{background:#14202b;border-bottom:none;color:#fff}
+header #logo{color:#fff}#logo b{color:#c4b5fd}#logo .byneso{color:#9aa6b4}.byneso a{color:#cbd5df}
+.hsub{color:#c9d3dc;font-size:13px;margin-left:8px}
+@media(max-width:760px){.hsub{display:none}}
+header .pill{background:transparent;color:#e7edf2;border-color:rgba(255,255,255,.25)}
+header .pill.pro{background:var(--gold);color:#1c1503;border-color:var(--gold)}
+header .pill.prodone{background:transparent;color:#c4b5fd;border-color:#a78bfa}
+#app{grid-template-columns:minmax(0,1fr) 380px;max-width:1240px;margin-top:22px}
+#out{order:1}#inputs{order:2;max-height:calc(100vh - 92px);overflow:auto;box-shadow:0 1px 3px rgba(20,30,40,.05)}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#inputs{position:static;max-height:none;order:0}}
+.ph{font-family:Fraunces,Georgia,serif;font-size:22px;margin-bottom:2px}.phs{color:var(--dim);font-size:13px;margin-bottom:12px}
+.exbtn{border:1px solid #c4b5fd;background:#f3effe;color:#5b21b6}.exbtn:hover{background:#ebe4fd}
+.exbanner{background:#eaf6f2;border-color:#a8d9cb}
+.import-box{background:#f8f6fe;border-color:#ddd2fb}
+.seg.on{border-color:var(--purp);color:#5b21b6;background:#f3effe}
+.tipbox{background:#14202b;color:#fff;border-color:#14202b}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,30,40,.05)}
+.shd{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sk{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.sn{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.15;margin:4px 0 2px}
+.sp{font-size:13px;color:var(--dim)}
+.sv{font-size:13.5px;color:var(--ink);margin-top:10px;max-width:70ch}.sv b{color:#14202b}
+.sr2{text-align:right}.ts{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700;line-height:1.1;margin-top:4px}.tb{font-weight:700;font-size:13px;margin-top:2px}
+.tb.ok{color:#15803d}.tb.warn{color:#b45309}.tb.bad{color:#b91c1c}
+.cashc{margin-top:18px;padding-top:14px;border-top:2px solid #14202b}
+.chart{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:10px;border-bottom:1px solid var(--line)}
+.chart .bar{flex:1;background:#8b5cf6;border-radius:3px 3px 0 0;position:relative;min-width:6px}
+.chart .bar.neg{background:#ef4444}
+.chart .bar .bt{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#14202b;color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.chart .bar:hover .bt{display:block}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:4px}
+.locknote{font-size:12.5px;color:var(--dim);margin-top:8px}.locknote button{background:none;border:0;color:#5b21b6;font-weight:700;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.smet{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.smet b{display:block;font-size:15px;margin-top:3px}.smet .sm{font-size:12px;color:var(--dim)}
+.smet b.ok{color:#15803d}.smet b.bad{color:#b91c1c}
+@media(max-width:600px){.smet{grid-template-columns:1fr 1fr}.shd .sr2{text-align:left}.sheet{padding:20px 18px}}
+.steps{background:#f4f0fd;border-radius:12px;padding:14px 16px;margin-top:16px}
+.steps ol{margin:8px 0 0 18px;font-size:13.5px}.steps li{margin:6px 0}.steps a{color:#1d4ed8}
+.help{margin-top:10px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.help b{font-size:11.5px;color:var(--dim)}
+.help a{color:#1d4ed8;text-decoration:none;font-weight:600}.help a:hover{text-decoration:underline}
+details.fold{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.fold summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"\25BE";color:var(--faint);transition:transform .15s}details.fold[open] summary::after{transform:rotate(180deg)}
+details.fold summary small{font-weight:500;color:var(--dim);font-size:12px;margin-left:8px;margin-right:auto}
+details.fold .fb{margin-top:10px;font-size:13.5px;color:var(--dim)}.fb b{color:var(--ink)}
+.f-ok{background:#eaf6f2}.f-warn{background:#fdf4e1}.f-bad{background:#fdecec}
+.pribtn{background:#14202b;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.sbtns{margin-top:18px}.sbtns .smallbtn{border-radius:9px}
+.loopbtn{background:#f3effe;color:#5b21b6;border:1px solid #c4b5fd;border-radius:9px;text-decoration:none;font-size:12.5px;padding:9px 14px}
+.snote{font-size:11.5px;color:var(--faint);margin-top:12px}
+.procta{background:#14202b;color:#dfe6ec;border-radius:14px;padding:18px 20px;margin-bottom:16px;font-size:13.5px}
+.procta b{color:#fcd34d}
+.ctab{background:var(--gold);color:#1c1503;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;text-decoration:none;display:inline-block;margin-top:10px}
+.ctac{background:transparent;color:#dfe6ec;border:0;text-decoration:underline;font-size:12.5px;cursor:pointer;font-family:inherit;padding:4px 0;margin-right:12px}
+.ctac.w{background:#fff;color:#14202b;text-decoration:none;border-radius:999px;padding:7px 14px;font-weight:700}
+.cta-neso{background:#fff}.cta-neso a{background:#14202b;color:#fff}
+details.more{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}details.more summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--dim)}
+#modal{background:rgba(20,32,43,.55)}
+#tourCard{box-shadow:0 18px 50px -12px rgba(20,32,43,.35)}#tourCard .tbtns button.pri{background:#14202b;border-color:#14202b;color:#fff}
+.askc{max-width:1208px;margin:26px auto;box-sizing:border-box}
+@media print{header,#inputs,.procta,.sbtns,.help,.cta-neso,.locknote,.askc,#watch,#answers{display:none!important}.sheet{box-shadow:none;border:0}details.fold>*{display:block!important}details.fold summary::after{display:none}.chart .bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 </head>
 <body>
 <header>
   <div id="logo"><svg width="25" height="25" viewBox="0 0 32 32"><path d="M6 25 L13 17 L18 20 L26 8" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#eab308"/></svg><span class="lgwrap"><span>Pro<b>Forma</b></span><span class="byneso"><a href="https://nesohq.com/" target="_blank" rel="noopener">by NESO</a></span></span></div>
+  <span class="hsub">Does the building pay? NOI, DSCR and the 20-year cash flow, in minutes.</span>
   <div class="hsp"></div>
   <button class="pill" id="tourBtn" title="Replay the 60-second tour">&#127891; Tour</button>
-  <button class="pill pro" id="proBtn">Go Pro</button>
+  <button class="pill pro" id="proBtn">Pro &middot; $19 a month</button>
 </header>
 
-<div class="tagline">
+<div class="tagline sr">
   <h1>Does the building <em>pay?</em></h1>
   <p>The lender's first question isn't the timeline or the stack — it's <b>"can the operating income pay back my loan?"</b> Model rents, expenses, NOI, DSCR, yield, and a 20-year cash flow — and fold in your PermitPath, CapStack, and MarketScope runs.</p>
 </div>
 
-<div class="flow" aria-label="How ProForma works">
+<div class="flow sr" aria-label="How ProForma works">
   <div class="fstep"><div class="fn">1</div><div class="ft"><b>Enter the operations</b><span>Units, rent, vacancy, expenses &mdash; or paste your MarketScope &amp; CapStack links to autofill.</span></div></div>
   <div class="farrow">&rarr;</div>
   <div class="fstep"><div class="fn">2</div><div class="ft"><b>Add the debt</b><span>Total cost, loan, rate, amortization &mdash; the numbers the loan lives or dies on.</span></div></div>
@@ -202,7 +274,8 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size
 <div class="probar" id="probar"><div class="probarin"><span class="pv">&#11088; Pro</span><span class="pb">The full 20-year cash flow &middot; levered &amp; unlevered IRR + exit &middot; printable lender-ready exhibit</span><button onclick="openPro()">See what Pro adds &rarr;</button></div></div>
 <div id="app">
   <div id="inputs">
-    <button class="exbtn" id="exBtn">&#9654; Load an example deal &mdash; see the answer first</button>
+    <h2 class="ph">Describe the building</h2><p class="phs">Type your numbers; the lender's read updates as you go.</p>
+    <button class="exbtn" id="exBtn">Load an example deal and see a finished read</button>
     <div class="exbanner" id="exBanner"><b>Harborview Lofts</b> &mdash; the same 96-unit New Bedford deal from MarketScope: $21.5M cost, $14M senior loan, $1,950 average rents. Watch the DSCR &mdash; then edit anything; it&#8217;s yours the moment you type.</div>
     <div class="import-box">
       <div class="import-h">&#9889; Close the loop<span>Paste links from the other tools to autofill this pro forma.</span></div>
@@ -237,6 +310,12 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size
       <div><input class="tin" id="rateIn" type="number" value="6.75" step="0.125" min="0"><div class="mini" style="margin-top:3px">Rate (%/yr)</div></div>
       <div><input class="tin" id="amortIn" type="number" value="30" step="1" min="1"><div class="mini" style="margin-top:3px">Amortization (yrs)</div></div>
     </div>
+
+    <details class="more" id="moreBox"><summary>More details (optional)</summary>
+    <label class="lbl" for="dname">Deal name</label>
+    <input class="tin" id="dname" placeholder="e.g. Harborview Lofts" maxlength="80">
+    <div class="mini">Shown at the top of the read and on the lender exhibit.</div>
+    </details>
 
     <details class="asm"><summary>&#9881; Growth &amp; exit assumptions</summary><div id="asmBox">
       <div class="asmrow">Rent growth %/yr<input type="number" step="0.1" id="a-rg" value="2.5"></div>
@@ -358,7 +437,7 @@ var ASK_PAY_URL = "https://nesohq.gumroad.com/l/gugtzc?wanted=true";
 </dl>
 <p class="nqa-foot">ProForma is free to run in your browser with no account, and it installs — see below to put it on your phone or desktop.  Pro is $19 a month on its own, or comes with the Tools Pro pass for all eight NESO tools (nesohq.com/tools-pro): it adds the printable exhibit, editing and depth, and you can cancel any month. Built by <a href="https://nesohq.com/">NESO</a>, an advisory and tools practice for business and real estate. Questions: <a href="https://neso-queue.nesoai-us.workers.dev/form/intake?source=tool-proforma">send them here</a>.</p>
 </section>
-<footer><span>ProForma &middot; v1.16 &middot; <a href="https://neso-queue.nesoai-us.workers.dev/form/feedback?source=proforma" target="_blank" rel="noopener">Feedback</a> &middot; &copy; 2026 NESO &mdash; all rights reserved &middot; </span>Educational planning estimates only. Verify every figure with your lender, CPA, and counsel. Works with <a href="https://nesohq.com/">PermitPath</a> + <a href="https://capstack.nesohq.com/">CapStack</a> + <a href="https://marketscope.nesohq.com/">MarketScope</a>.<nav class="neso-family" aria-label="More NESO sites" style="flex-basis:100%;width:100%;margin-top:8px;font-size:12px;line-height:1.8;opacity:.85">Part of <a href="https://nesohq.com/">NESO</a> · <a href="https://birdseye.nesohq.com/">Bird's Eye</a> · <a href="https://grantfit.nesohq.com/">GrantFit</a> · <a href="https://planforge.nesohq.com/">PlanForge</a> · <a href="https://marketfit.nesohq.com/">MarketFit</a> · <a href="https://marketscope.nesohq.com/">MarketScope</a> · <a href="https://buildbrief.nesohq.com/">BuildBrief</a> · <a href="https://siteshaper.nesohq.com/">SiteShaper</a> · <a href="https://capstack.nesohq.com/">CapStack</a> · <a href="https://now.nesohq.com/">NESO Now</a> · <a href="https://brief.nesohq.com/">The NESO Brief</a></nav></footer>
+<footer><span>ProForma &middot; v2.0 &middot; <a href="https://neso-queue.nesoai-us.workers.dev/form/feedback?source=proforma" target="_blank" rel="noopener">Feedback</a> &middot; &copy; 2026 NESO &mdash; all rights reserved &middot; </span>Educational planning estimates only. Verify every figure with your lender, CPA, and counsel. Works with <a href="https://nesohq.com/">PermitPath</a> + <a href="https://capstack.nesohq.com/">CapStack</a> + <a href="https://marketscope.nesohq.com/">MarketScope</a>.<nav class="neso-family" aria-label="More NESO sites" style="flex-basis:100%;width:100%;margin-top:8px;font-size:12px;line-height:1.8;opacity:.85">Part of <a href="https://nesohq.com/">NESO</a> · <a href="https://birdseye.nesohq.com/">Bird's Eye</a> · <a href="https://grantfit.nesohq.com/">GrantFit</a> · <a href="https://planforge.nesohq.com/">PlanForge</a> · <a href="https://marketfit.nesohq.com/">MarketFit</a> · <a href="https://marketscope.nesohq.com/">MarketScope</a> · <a href="https://buildbrief.nesohq.com/">BuildBrief</a> · <a href="https://siteshaper.nesohq.com/">SiteShaper</a> · <a href="https://capstack.nesohq.com/">CapStack</a> · <a href="https://now.nesohq.com/">NESO Now</a> · <a href="https://brief.nesohq.com/">The NESO Brief</a></nav></footer>
 <div id="modal"><div id="mcard"><button class="closex" id="mClose">&times;</button><h2 id="mTitle"></h2><div id="mBody"></div></div></div>
 <div id="toast"></div>
 <div id="tourCard" role="dialog" aria-label="Guided tour">
@@ -400,8 +479,9 @@ function passEnded(){const p=S.pass||{};(p.flags||['pro']).forEach(f=>S[f]=false
     .then(r=>r.json()).then(j=>{if(j.ok){p.at=Date.now();save();}else if(j.reason==='inactive'||j.reason==='unknown')passEnded();}).catch(()=>{});
 })();
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2600)}
-const fm=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fm=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
 const pc=n=>(n*100).toFixed(1)+'%';
+const pc2=n=>(n*100).toFixed(2).replace(/0$/,'')+'%';   // cap rates keep their quarter points (v2.0)
 function mconst(rate,yrs){const r=rate/1200,n=yrs*12;if(r<=0)return 1/n*12;return (r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1))*12;}
 function balAfter(P,rate,yrs,k){const r=rate/1200,n=yrs*12,m=k*12;if(r<=0)return P*(1-m/n);const pay=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);return P*Math.pow(1+r,m)-pay*(Math.pow(1+r,m)-1)/r;}
 function irr(cf){let lo=-0.95,hi=1.5;const npv=r=>cf.reduce((a,c,i)=>a+c/Math.pow(1+r,i),0);
@@ -444,14 +524,14 @@ $('ppLink').oninput=()=>{const p=payload($('ppLink').value);if(!p||!p.st)return;
   toast('&#9989; PermitPath imported: pre-opening carry');run();};
 
 /* ---- inputs ---- */
-['unitsIn','rentIn','vacIn','othIn','opexIn','tdcIn','loanIn','rateIn','amortIn'].forEach(id=>$(id).oninput=()=>run());
+['unitsIn','rentIn','vacIn','othIn','opexIn','tdcIn','loanIn','rateIn','amortIn','dname'].forEach(id=>$(id).oninput=()=>run());
 ['a-rg','a-eg','a-cap','a-sale','a-stab'].forEach(id=>$(id).oninput=()=>run());
 
 /* ============ EXAMPLE DEAL ============ */
 function loadExample(){
   TYPE='mf';
   $('typeRow').querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x.dataset.v==='mf'));
-  $('unitsIn').value=96; $('rentIn').value=1950; $('vacIn').value=6; $('othIn').value=4; $('opexIn').value=40;
+  $('dname').value='Harborview Lofts'; $('unitsIn').value=96; $('rentIn').value=1950; $('vacIn').value=6; $('othIn').value=4; $('opexIn').value=40;
   $('tdcIn').value=21500000; $('loanIn').value=14000000; $('rateIn').value=6.5; $('amortIn').value=30;
   $('a-rg').value=2.5; $('a-eg').value=3; $('a-cap').value=5.75; $('a-sale').value=2; $('a-stab').value=12;
   run();
@@ -555,67 +635,87 @@ function openPro(msg){openModal('ProForma Pro',`<p>${msg||(TOOL_LIVE?'ProForma P
   <div style="display:flex;gap:8px;margin-top:14px"><input class="tin" id="codeIn" placeholder="License key from your receipt" style="flex:1">
   <button class="lockbtn" id="applyCode" style="background:var(--green);color:#04211a;margin:0">Apply</button></div><div style="font-size:12px;color:var(--dim);line-height:1.55;margin-top:12px">After checkout, paste the license key from your Gumroad receipt here. Pro stays on while your pass or membership is active, and you can cancel any month. A one-time code you bought before still works here.</div>`);
   $('applyCode').onclick=async()=>{const b=$('applyCode');b.disabled=true;b.textContent='\u2026';const r=await redeemCode($('codeIn').value);b.disabled=false;b.textContent='Apply';if(r.ok){S.pro=true;save();proUI();$('modal').classList.remove('on');toast('\ud83c\udf89 Pro unlocked');run();}else toast(r.msg);};}
-function proUI(){const _pb=document.getElementById("probar");if(_pb)_pb.style.display=S.pro?"none":"";$('proBtn').textContent=S.pro?'\u2713 Pro':'Go Pro';$('proBtn').className='pill '+(S.pro?'prodone':'pro');}
+function proUI(){const _pb=document.getElementById("probar");if(_pb)_pb.style.display=S.pro?"none":"";$('proBtn').textContent=S.pro?'\u2713 Pro':(TOOL_LIVE?'Pro \u00b7 $19 a month':'Go Pro');$('proBtn').className='pill '+(S.pro?'prodone':'pro');}
 $('proBtn').onclick=()=>S.pro?toast('Pro is active on this device \u2713'):openPro();
 
-/* ---- render ---- */
+/* ---- render (v2.0): the lender's read first ---- */
+const HELP=[['HUD fair market rents','https://www.huduser.gov/portal/datasets/fmr.html'],['Census QuickFacts: local rents and incomes','https://www.census.gov/quickfacts/'],
+  ['HUD 221(d)(4) loans','https://hud.gov/program_offices/housing/mfh/progdesc/rentcoophsg221d3n4'],['FHLBank affordable housing programs','https://fhlbanks.com/housing-mission/']];
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fk=n=>{const a=Math.abs(n),sg=n<0?'-':'';return a>=1e6?sg+'$'+(a/1e6).toFixed(a>=1e7?1:2).replace(/\.?0+$/,'')+'M':a>=1e3?sg+'$'+Math.round(a/1e3)+'k':sg+'$'+Math.round(a);};
 function run(){
   const R=compute();
-  if(!R.units||!R.rent){$('results').innerHTML='<div class="bigcard" style="text-align:center;color:var(--dim)">Enter units and rent to model the building.</div>';return;}
-  const good=R.dscr!=null&&R.dscr>=1.20;
-  let h=`<div class="bigcard scorecard">
-    <div class="secl" style="margin-top:0">&#128200; Stabilized net operating income <span class="tip" tabindex="0">?<span class="tipbox">NOI: what the building earns after vacancy and operating expenses, before debt. It is the number every lender sizes the loan from.</span></span></div>
-    <div class="noibig">${fm(R.noi)}<span>/ yr</span></div>
-    <div class="verdict">${R.dscr==null?'Add a loan to answer the lender\u2019s question.':
-      good?`After <b>${fm(R.ds)}</b> of annual debt service, the building clears <b class="v-good">${fm(R.cf1)}</b> a year \u2014 <b class="v-good">yes, the income pays back the loan</b> (DSCR ${R.dscr.toFixed(2)}).`:
-      R.dscr>=1.05?`Debt service of <b>${fm(R.ds)}</b> leaves only <b class="v-bad">${fm(R.cf1)}</b> of cushion \u2014 <b>it pays, barely.</b> Most lenders will ask for a smaller loan (DSCR ${R.dscr.toFixed(2)}, they want 1.20+).`:
-      `Debt service of <b>${fm(R.ds)}</b> exceeds what the building earns \u2014 <b class="v-bad">the income cannot pay back this loan</b> (DSCR ${R.dscr.toFixed(2)}).`}</div>
-    <div class="kpis">
-      <div class="kpi"><b style="color:${R.yoc>=R.cap?'var(--green)':'var(--bad)'}">${pc(R.yoc)}</b><small>Yield on cost <span class="tip" tabindex="0">?<span class="tipbox">NOI &divide; total development cost. Compare it to the exit cap rate \u2014 higher means you are building value.</span></span></small></div>
-      <div class="kpi"><b style="color:${good?'var(--green)':'var(--bad)'}">${R.dscr!=null?R.dscr.toFixed(2)+'x':'\u2014'}</b><small>DSCR <span class="tip" tabindex="0">?<span class="tipbox">Debt service coverage: NOI &divide; annual loan payments. Lenders typically require at least 1.20x.</span></span></small></div>
-      <div class="kpi"><b>${pc(R.coc)}</b><small>Cash-on-cash <span class="tip" tabindex="0">?<span class="tipbox">Year-one cash flow after debt &divide; the equity you put in.</span></span></small></div>
-      <div class="kpi"><b>${R.lIRR!=null?pc(R.lIRR):'\u2014'}</b><small>10-yr levered IRR</small></div>
-    </div></div>`;
+  if(!R.units||!R.rent){$('results').innerHTML='<div class="sheet"><div class="sk">The lender\u2019s read</div><h1 class="sn">Waiting on your numbers</h1><p class="sp">Enter the units and the rent, or load the example, and the read builds itself here.</p></div>';return;}
+  const com=TYPE==='com', nm=($('dname').value||'').trim();
+  const good=R.dscr!=null&&R.dscr>=1.20, thin=R.dscr!=null&&R.dscr>=1.05&&!good;
+  const tone=R.dscr==null?'warn':(good?'ok':(thin?'warn':'bad'));
+  const big=R.dscr!=null?R.dscr.toFixed(2)+'x':'No loan yet';
+  const tsub=R.dscr==null?'add a loan to see it':(good?'the income pays the loan':(thin?'it pays, barely':'the income can\u2019t pay this loan'));
+  const vh=R.dscr==null?'Add a loan to answer the lender\u2019s question.':(good?'Yes, the income pays back the loan.':(thin?'It pays, barely.':'The income can\u2019t pay back this loan.'));
+  const vp=R.dscr==null?`The building earns ${fm(R.noi)} a year before debt.`:
+    `It earns ${fm(R.noi)} a year after vacancy and expenses; the loan costs ${fm(R.ds)} a year, leaving ${fm(R.cf1)} in a stabilized year${good?'.':(thin?'. Most lenders want a DSCR of 1.20 or more, so expect a smaller loan.':'. Shrink the loan, raise the rents or cut the expenses.')}`;
+  const tName={mf:'Multifamily',mix:'Mixed-use',com:'Commercial (NNN)'}[TYPE];
+  const prof=[tName, com?R.units.toLocaleString()+' SF':R.units+' units', com?'$'+R.rent+' a SF a year':fm(R.rent)+' a month', fk(R.tdc)+' cost', R.loan?fk(R.loan)+' loan at '+R.rate+'%':'no loan yet'].join(' &middot; ');
 
-  if(PP){h+=`<div class="bigcard"><div class="secl" style="margin-top:0">&#9203; Pre-opening carry (from PermitPath)</div>
-    <p style="font-size:13.5px;color:var(--dim);margin:0">Your ${PP.st} run carries <b style="color:var(--ink)">${fm(PP.carry)}/month</b> before the doors open. Across your ${R.stab}-month stabilization window budget <b style="color:var(--amber)">${fm(PP.carry*R.stab)}</b> of reserves on top of TDC.</p></div>`;}
+  /* three next steps this week */
+  const k=mconst(R.rate,R.am), maxLoan=k>0?R.noi/1.20/k:0;
+  const up=R.loan*mconst(R.rate+1,R.am), dUp=up>0?R.noi/up:null;
+  const F=flags(R), steps=[];
+  if(R.dscr!=null&&!good) steps.push(['Size the loan to the income','At a 1.20 DSCR this NOI supports a loan of about '+fk(maxLoan)+', '+fk(R.loan-maxLoan)+' less than you have. Ask your lender to size to that, and plan the gap in <a href="https://capstack.nesohq.com/" target="_blank" rel="noopener">CapStack</a>.']);
+  if(R.yoc>0&&R.cap>0&&R.yoc<R.cap+0.005){const tdcOK=R.noi/(R.cap+0.005); steps.push(['Widen the spread','Yield on cost '+pc2(R.yoc)+' against a '+pc2(R.cap)+' exit cap '+(R.yoc>=R.cap?'is a thin spread: little value is created by building.':'means the finished building is worth less than it costs.')+' It takes a cost near '+fk(tdcOK)+', or about '+fm((R.tdc*(R.cap+0.005)-R.noi))+' more NOI a year, to reach a half-point spread.']);}
+  if(R.cf1<0) steps.push(['Budget the reserves','A stabilized year runs '+fm(R.cf1)+' after the loan. Put an operating reserve of at least that much in the budget before closing.']);
+  steps.push(['Check the rents','Find five comparable listings near the site and check them against '+(com?'$'+R.rent+' a SF':fm(R.rent)+' a month')+'. <a href="https://marketscope.nesohq.com/" target="_blank" rel="noopener">MarketScope</a> sets them side by side.']);
+  if(R.loan>0) steps.push(['Stress the rate','At '+(R.rate+1)+'% instead of '+R.rate+'%, the DSCR is '+(dUp!=null?dUp.toFixed(2):'&mdash;')+'. '+(dUp!=null&&dUp>=1.20?'The deal still holds; good to say to a lender.':'Ask lenders about a rate lock or a smaller loan.')]);
+  steps.push(['Check the two expenses that move most','Get a real insurance quote and the county\u2019s property-tax estimate; together they often decide whether '+Math.round(R.opx*100)+'% of income is enough for operating costs.']);
+  steps.length=3;
 
-  const F=flags(R);
-  if(F.length)h+=`<div class="bigcard"><div class="secl">Reality checks</div>${F.map(f=>`<div class="flag f-${f[0]}"><span>${f[0]==='ok'?'\u2705':f[0]==='warn'?'\u26a0\ufe0f':'\u26d4'}</span><span>${f[1]}</span></div>`).join('')}</div>`;
-
-  const show=S.pro?R.yrs:R.yrs.slice(0,3);
-  h+=`<div class="bigcard"><div class="secl">20-year operating cash flow ${S.pro?'':'<span style="color:var(--gold)">\u00b7 free shows 3 years</span>'}</div>
-    <div class="cfwrap"><table class="cf"><tr><th>Year</th>${show.map(y=>`<th>${y.y}</th>`).join('')}</tr>
+  /* the cash flow chart: 3 years free, 20 in Pro */
+  const show=S.pro?R.yrs:R.yrs.slice(0,3), mx=Math.max(...show.map(y=>Math.abs(y.cf)),1);
+  const bars=show.map(y=>`<div class="bar ${y.cf<0?'neg':''}" style="height:${Math.max(3,Math.round(Math.abs(y.cf)/mx*110))}px"><span class="bt">Year ${y.y}: ${fk(y.cf)}</span></div>`).join('');
+  const table=`<div class="cfwrap"><table class="cf"><tr><th>Year</th>${show.map(y=>`<th>${y.y}</th>`).join('')}</tr>
     <tr><td>NOI</td>${show.map(y=>`<td>${fm(y.noi)}</td>`).join('')}</tr>
     <tr><td>Debt service</td>${show.map(y=>`<td>${fm(-y.ds)}</td>`).join('')}</tr>
-    <tr><td><b>Cash flow</b></td>${show.map(y=>`<td style="color:${y.cf>=0?'var(--green)':'var(--bad)'}"><b>${fm(y.cf)}</b></td>`).join('')}</tr></table></div>
-    ${S.pro?`<p class="mini" style="margin-top:10px">Year-10 exit at a ${pc(R.cap)} cap: gross ${fm(R.net/(1-((+$('a-sale').value||0)/100)))} \u2192 net ${fm(R.net)} \u2192 payoff ${fm(R.bal)} \u2192 <b style="color:var(--ink)">equity proceeds ${fm(R.net-R.bal)}</b>. Unlevered IRR ${R.uIRR!=null?pc(R.uIRR):'\u2014'} \u00b7 levered IRR ${R.lIRR!=null?pc(R.lIRR):'\u2014'}.<br>Held 20 years instead: net sale ${fm(R.s20.net)} \u2192 payoff ${fm(R.s20.bal)} \u2192 <b style="color:var(--ink)">equity proceeds ${fm(R.s20.net-R.s20.bal)}</b>. Unlevered IRR ${R.s20.uIRR!=null?pc(R.s20.uIRR):'\u2014'} \u00b7 levered IRR ${R.s20.lIRR!=null?pc(R.s20.lIRR):'\u2014'}.</p>`:
-    `<div class="lockedsec"><b>&#128274; Years 4\u201320, exit analysis &amp; IRR \u2014 Pro.</b> Twenty years of cash flow, the sale at year 10 or 20, the loan payoff, and both IRRs. <button class="lockbtn" onclick="openPro()">Unlock \u2014 ${PRICE_TXT}</button></div>`}</div>`;
+    <tr><td><b>Cash flow</b></td>${show.map(y=>`<td style="color:${y.cf>=0?'var(--green)':'var(--bad)'}"><b>${fm(y.cf)}</b></td>`).join('')}</tr></table></div>`;
+  const saleFold=S.pro?`<details class="fold" open><summary>The sale and both IRRs<small>year 10 and year 20</small></summary><div class="fb"><p>Year-10 exit at a ${pc2(R.cap)} cap: gross ${fm(R.net/(1-((+$('a-sale').value||0)/100)))} &rarr; net ${fm(R.net)} &rarr; loan payoff ${fm(R.bal)} &rarr; <b>equity proceeds ${fm(R.net-R.bal)}</b>. Unlevered IRR ${R.uIRR!=null?pc(R.uIRR):'&mdash;'}; levered IRR ${R.lIRR!=null?pc(R.lIRR):'&mdash;'}.</p>
+    <p style="margin-top:8px">Held 20 years instead: net sale ${fm(R.s20.net)} &rarr; payoff ${fm(R.s20.bal)} &rarr; <b>equity proceeds ${fm(R.s20.net-R.s20.bal)}</b>. Unlevered IRR ${R.s20.uIRR!=null?pc(R.s20.uIRR):'&mdash;'}; levered IRR ${R.s20.lIRR!=null?pc(R.s20.lIRR):'&mdash;'}.</p></div></details>`:'';
+  const ppFold=PP?`<details class="fold" open><summary>Pre-opening carry<small>from PermitPath</small></summary><div class="fb">Your ${PP.st} run carries <b>${fm(PP.carry)} a month</b> before the doors open. Across your ${R.stab}-month stabilization window, budget <b>${fm(PP.carry*R.stab)}</b> of reserves on top of the cost.</div></details>`:'';
+  const checks=F.length?`<details class="fold"><summary>Reality checks<small>${F.filter(f=>f[0]!=='ok').length?F.filter(f=>f[0]!=='ok').length+' to look at':'all clear'}</small></summary><div class="fb">${F.map(f=>`<div class="flag f-${f[0]}"><span>${f[0]==='ok'?'\u2705':f[0]==='warn'?'\u26a0\ufe0f':'\u26d4'}</span><span>${f[1]}</span></div>`).join('')}</div></details>`:'';
 
-  // the loop back to CapStack
   const csPayload={t:R.tdc,n:Math.round(R.noi),p:'mkt',o:['senior','equity'],v:{},a:{rate:R.rate,amort:R.am,dscr:1.20,ltc:65,cprice:0.87,basis:80,hprice:0.90,qre:75,fee:12,defer:60}};
   const csURL='https://capstack.nesohq.com/#s='+btoa(unescape(encodeURIComponent(JSON.stringify(csPayload)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  h+=`<div class="bigcard"><div class="secl">Close the loop</div>
-    <p style="font-size:13.5px;color:var(--dim);margin:0 0 12px">This NOI (<b style="color:var(--ink)">${fm(R.noi)}</b>) is what sizes your senior loan. Send it to CapStack and the stack rebuilds around what the building can actually carry.</p>
-    <div class="rowbtns" style="margin:0"><a class="loopbtn" style="text-decoration:none" href="${csURL}" target="_blank" rel="noopener">&#8594; Rebuild my stack in CapStack</a></div></div>`;
+  const procta=!S.pro?`<div class="procta"><p><b>See the whole hold.</b> Pro adds years 4 to 20 of the cash flow, the sale at year 10 or 20 with the loan payoff, both IRRs, and the printable lender exhibit.</p>
+    <div class="rowbtns">${TOOL_LIVE?`<a class="ctab" href="${TOOL_BUY}" target="_blank" rel="noopener">Get ProForma Pro &mdash; $19 a month &rarr;</a>`:''}<a class="ctab" href="${BUY_URL}" target="_blank" rel="noopener">Or get all eight tools &mdash; ${PASS_PRICE} &rarr;</a></div>
+    <div class="rowbtns" style="margin-top:8px"><button class="ctac" onclick="openPro()">Compare the options</button><button class="ctac w" onclick="openPro()">I have a code</button></div></div>`:'';
 
-  const scen='NOI '+fm(R.noi)+' \u00b7 DSCR '+(R.dscr!=null?R.dscr.toFixed(2):'\u2014')+' \u00b7 YoC '+pc(R.yoc)+' \u00b7 '+R.units+(TYPE==='com'?' SF':' units');
-  const mail=SERVICE_FORM;
-  h+=`<div class="bigcard"><div class="secl">Done for you \u2014 by the NESO team</div>
-    <p style="font-size:13.5px;color:var(--dim);margin:0 0 12px">Bank-ready operating models, sensitivity tables, and lender narratives \u2014 built on an MBA + civil-engineering foundation. Typical engagements $500\u2013$4,000.</p>
-    <div class="rowbtns" style="margin:0"><a class="smallbtn" href="${mail}">&#128231; Email this scenario</a>
-    <button class="smallbtn" id="shareBtn">&#128279; Share</button>
-    <button class="smallbtn" id="printBtn">&#128424; Lender exhibit ${S.pro?'':'\u{1F512}'}</button></div></div>
-  <div class="cta-neso"><p><b>Want the bank-ready version?</b> NESO\u2019s feasibility practice builds the full development pro forma \u2014 10-year operating model, sensitivity tables, and the go / no-go read \u2014 by planners who\u2019ve carried projects through lending.</p><a href="${NESO_CTA}" target="_blank" rel="noopener">Have NESO build it &rarr;</a></div>
-  <p class="disc"><b>Read this:</b> ProForma is an educational planning tool. Rents, expenses, cap rates, and lending standards vary by market and year \u2014 every number here is a starting point for conversations with your lender, property manager, CPA, and attorney, not a substitute for them.</p>`;
-
-  $('results').innerHTML=h;
+  $('results').innerHTML=`<div class="sheet" id="sheet">
+    <div class="shd"><div><div class="sk">The lender\u2019s read, updates as you type</div><h1 class="sn">${nm?esc(nm):'Your building'}</h1><div class="sp">${prof}</div><p class="sv"><b>${vh}</b> ${vp}</p></div>
+      <div class="sr2"><div class="sk">DSCR</div><div class="ts">${big}</div><div class="tb ${tone}">${tsub}</div></div></div>
+    <div class="cashc"><div class="sk">Cash flow after the loan, year by year${R.stab>0?' (year 1 includes lease-up)':''}</div><div class="chart">${bars}</div><div class="axis"><span>Year 1</span><span>Year ${show.length}</span></div>
+      ${S.pro?'':'<div class="locknote">Years 4 to 20, the sale and both IRRs are in Pro. <button onclick="openPro()">See the whole hold</button></div>'}</div>
+    <div class="smet">
+      <div><div class="sk">NOI</div><b>${fm(R.noi)}</b><div class="sm">a year, before debt</div></div>
+      <div><div class="sk">Debt service</div><b>${R.loan?fm(R.ds):'&mdash;'}</b><div class="sm">a year</div></div>
+      <div><div class="sk">Stabilized cash flow</div><b class="${R.cf1>=0?'ok':'bad'}">${fm(R.cf1)}</b><div class="sm">a year, after the loan</div></div>
+      <div><div class="sk">Yield on cost</div><b class="${R.yoc>=R.cap?'ok':'bad'}">${pc(R.yoc)}</b><div class="sm">vs a ${pc2(R.cap)} exit cap</div></div>
+      <div><div class="sk">Cash-on-cash</div><b>${pc(R.coc)}</b><div class="sm">on ${fk(R.equity)} of equity</div></div>
+      <div><div class="sk">Levered IRR</div><b>${R.lIRR!=null?pc(R.lIRR):'&mdash;'}</b><div class="sm">10-year hold</div></div>
+    </div>
+    <div class="steps"><div class="sk">Your next three steps this week</div><ol>${steps.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ol>
+      <div class="help"><b>Free help:</b>${HELP.map(h=>`<a href="${h[1]}" target="_blank" rel="noopener">${h[0]}</a>`).join('')}</div></div>
+    <details class="fold"><summary>The cash flow table<small>${show.length} years: NOI, debt service and cash flow</small></summary><div class="fb">${table}</div></details>
+    ${saleFold}${ppFold}${checks}
+    <div class="rowbtns sbtns"><button class="pribtn" id="printBtn">Print the lender exhibit${S.pro?'':' (Pro)'}</button><button class="smallbtn" id="shareBtn">Share</button><a class="loopbtn" href="${csURL}" target="_blank" rel="noopener">Rebuild the stack in CapStack</a></div>
+    <div class="snote">Prepared with ProForma by NESO. Planning math with editable assumptions, not underwriting, and never tax, legal or investment advice. Rents, expenses, cap rates and lending standards vary by market and year.</div>
+  </div>
+  ${procta}
+  <div class="cta-neso"><p><b>Want the bank-ready version?</b> NESO\u2019s feasibility practice builds the full development pro forma: a 10-year operating model, sensitivity tables, and the go or no-go read, by planners who\u2019ve carried projects through lending.</p><a href="${NESO_CTA}" target="_blank" rel="noopener">Have NESO build it &rarr;</a></div>`;
   $('shareBtn').onclick=async()=>{
     const p={u:+$('unitsIn').value,r:+$('rentIn').value,v:+$('vacIn').value,o:+$('othIn').value,x:+$('opexIn').value,
       t:+$('tdcIn').value,l:+$('loanIn').value,i:+$('rateIn').value,m:+$('amortIn').value,ty:TYPE,
       rg:+$('a-rg').value,eg:+$('a-eg').value,cp:+$('a-cap').value,sc:+$('a-sale').value,st:+$('a-stab').value};
+    if(nm)p.n=nm;
     const url=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    try{if(navigator.share)await navigator.share({title:'ProForma scenario',url});else{await navigator.clipboard.writeText(url);toast('\u{1F517} Link copied');}}catch(e){try{await navigator.clipboard.writeText(url);toast('\u{1F517} Link copied');}catch(_){}}};
+    try{if(navigator.share)await navigator.share({title:'ProForma: '+(nm||'the lender\u2019s read'),url});else{await navigator.clipboard.writeText(url);toast('Link copied: it opens this read');}}catch(e){try{await navigator.clipboard.writeText(url);toast('Link copied: it opens this read');}catch(_){}}};
   $('printBtn').onclick=()=>{if(!S.pro)return openPro('The lender exhibit is a Pro feature.');window.print();};
 }
 
@@ -625,6 +725,7 @@ function run(){
     if(p.ty){TYPE=p.ty;$('typeRow').querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x.dataset.v===TYPE));}
     const map={u:'unitsIn',r:'rentIn',v:'vacIn',o:'othIn',x:'opexIn',t:'tdcIn',l:'loanIn',i:'rateIn',m:'amortIn',rg:'a-rg',eg:'a-eg',cp:'a-cap',sc:'a-sale',st:'a-stab'};
     Object.keys(map).forEach(k=>{if(p[k]!=null)$(map[k]).value=p[k];});
+    if(p.n)$('dname').value=String(p.n).slice(0,80);
     toast('Loaded shared scenario');}catch(e){}})();
 proUI();run();
 
